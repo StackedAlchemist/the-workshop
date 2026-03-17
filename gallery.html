@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sketchbook — Workshop Gallery</title>
+  <meta name="description" content="Sketches, diagrams, blueprints, and build photos from the workshop." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+<body>
+
+  <div class="cursor"     id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ── NAV ────────────────────────────────────────────────── -->
+  <nav>
+    <a href="index.html" class="nav-logo">⚙ The Workshop</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html" class="active">Sketchbook</a></li>
+      <li><a href="blog.html">Journal</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── PAGE HEADER ─────────────────────────────────────────── -->
+  <div class="page-header">
+    <span class="page-header-label">⚙ The Sketchbook</span>
+    <h1>Workshop Gallery</h1>
+    <p>Sketches · Diagrams · Blueprints · Builds · Concepts</p>
+  </div>
+
+  <!-- ── CONTROLS ────────────────────────────────────────────── -->
+  <div class="controls-bar">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All Works</button>
+      <button class="filter-tab" data-filter="sketch">Sketches</button>
+      <button class="filter-tab" data-filter="diagram">Diagrams</button>
+      <button class="filter-tab" data-filter="blueprint">Blueprints</button>
+      <button class="filter-tab" data-filter="build">Builds</button>
+      <button class="filter-tab" data-filter="concept">Concepts</button>
+      <button class="filter-tab" data-filter="other">Other</button>
+    </div>
+    <button class="btn-outline" id="toggleUpload">
+      <span>⊕</span><span>Upload Work</span>
+    </button>
+  </div>
+
+  <div class="auth-panel" data-admin-auth>
+    <div>
+      <p class="auth-kicker">Admin Access</p>
+      <p class="auth-status" data-auth-status>Checking admin access...</p>
+    </div>
+    <div class="auth-actions">
+      <button class="btn-outline" type="button" data-auth-sign-in>
+        <span>Admin Sign In</span>
+      </button>
+      <button class="btn-outline auth-signout" type="button" data-auth-sign-out hidden>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── UPLOAD ZONE ──────────────────────────────────────────── -->
+  <div class="upload-zone" id="uploadZone">
+    <span class="upload-zone-icon">📐</span>
+    <h3>Add to the Sketchbook</h3>
+    <p>Drag &amp; drop images here, or fill in the form below</p>
+    <div class="upload-form">
+      <input type="text" id="uploadTitle" placeholder="Title of this work…" />
+      <select id="uploadCategory">
+        <option value="sketch">Sketch</option>
+        <option value="diagram">Diagram</option>
+        <option value="blueprint">Blueprint</option>
+        <option value="build">Build Photo</option>
+        <option value="concept">Concept Art</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea id="uploadDesc" placeholder="Description — what is this? What's the story behind it?"></textarea>
+      <label class="file-input-label" for="fileInput">
+        <span>📁</span><span>Choose Image Files</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+      <div class="preview-strip" id="previewStrip"></div>
+      <button class="btn-primary" id="submitUpload">⊕ Add to Gallery</button>
+    </div>
+  </div>
+
+  <!-- ── GALLERY GRID ─────────────────────────────────────────── -->
+  <div class="gallery-section">
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="empty-state" id="emptyState">
+      <span class="empty-state-icon">📐</span>
+      <h3>The Sketchbook Awaits</h3>
+      <p>Upload your first sketch, diagram, or build photo</p>
+    </div>
+  </div>
+
+  <!-- ── LIGHTBOX ─────────────────────────────────────────────── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-info">
+        <p class="lightbox-cat"   id="lightboxCat"></p>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-desc"  id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">⚙ The Workshop</div>
+    <div class="footer-copy">Crafted with iron &amp; imagination</div>
+    <div class="footer-gears">⚙ ⚙ ⚙</div>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <!-- Your config -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-auth.js"></script>
+
+  <script src="js/global.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Journal — Workshop Chronicles</title>
+  <meta name="description" content="Build logs, creative reflections, and the documented journey of a maker." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/blog.css" />
+</head>
+<body>
+
+  <div class="cursor"     id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ── NAV ────────────────────────────────────────────────── -->
+  <nav>
+    <a href="index.html" class="nav-logo">⚙ The Workshop</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Sketchbook</a></li>
+      <li><a href="blog.html" class="active">Journal</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── PAGE HEADER ─────────────────────────────────────────── -->
+  <div class="page-header">
+    <span class="page-header-label">⚙ The Journal</span>
+    <h1>Workshop Chronicles</h1>
+    <p>Documenting the builds · The journey · The craft</p>
+  </div>
+
+  <!-- ── NEW POST BUTTON ─────────────────────────────────────── -->
+  <div class="new-post-bar">
+    <button class="btn-outline" id="newPostBtn"><span>✍</span><span>New Entry</span></button>
+  </div>
+
+  <div class="auth-panel auth-panel-wide" data-admin-auth>
+    <div>
+      <p class="auth-kicker">Admin Access</p>
+      <p class="auth-status" data-auth-status>Checking admin access...</p>
+    </div>
+    <div class="auth-actions">
+      <button class="btn-outline" type="button" data-auth-sign-in>
+        <span>Admin Sign In</span>
+      </button>
+      <button class="btn-outline auth-signout" type="button" data-auth-sign-out hidden>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── EDITOR MODAL ────────────────────────────────────────── -->
+  <div class="editor-overlay" id="editorOverlay" role="dialog" aria-modal="true">
+    <div class="editor-modal">
+      <div class="editor-header">
+        <h2 id="editorHeading">New Journal Entry</h2>
+        <button class="editor-close" id="editorClose" aria-label="Close editor">✕</button>
+      </div>
+      <div class="editor-fields">
+
+        <div class="editor-field">
+          <label for="postTitle">Entry Title</label>
+          <input type="text" id="postTitle" placeholder="Give this entry a title…" />
+        </div>
+
+        <div class="editor-row">
+          <div class="editor-field">
+            <label for="postTag">Category</label>
+            <select id="postTag">
+              <option value="Build Log">Build Log</option>
+              <option value="Sketch Session">Sketch Session</option>
+              <option value="Film Notes">Film Notes</option>
+              <option value="Music">Music</option>
+              <option value="Research">Research</option>
+              <option value="Workshop Life">Workshop Life</option>
+              <option value="Finished Work">Finished Work</option>
+              <option value="Deep Dive">Deep Dive</option>
+              <option value="Reflection">Reflection</option>
+            </select>
+          </div>
+          <div class="editor-field">
+            <label for="postSeries">Series / Project <em style="opacity:.5;font-style:normal;">(optional)</em></label>
+            <input type="text" id="postSeries" placeholder="e.g. Protectron Build, Film Project…" />
+          </div>
+        </div>
+
+        <div class="editor-field">
+          <label>Entry</label>
+          <!-- Formatting toolbar -->
+          <div class="editor-toolbar">
+            <button class="toolbar-btn" data-wrap="**"    title="Bold"><strong>B</strong></button>
+            <button class="toolbar-btn" data-wrap="*"     title="Italic"><em>I</em></button>
+            <button class="toolbar-btn" data-prefix="## " title="Heading">H2</button>
+            <button class="toolbar-btn" data-prefix="### " title="Sub-heading">H3</button>
+            <button class="toolbar-btn" data-prefix="- "  title="List item">— List</button>
+            <button class="toolbar-btn" data-prefix="> "  title="Blockquote">❝ Quote</button>
+            <button class="toolbar-btn" data-prefix="---" title="Horizontal rule">── Rule</button>
+          </div>
+          <textarea id="postBody" placeholder="Document your build process, creative thoughts, challenges, breakthroughs… this is your workshop journal."></textarea>
+        </div>
+
+        <div class="editor-field">
+          <label>Attach Images</label>
+          <div class="editor-image-section">
+            <label class="editor-image-label" for="postImages">
+              <span>📷</span>
+              <span>Add photos of your work, progress shots, diagrams…</span>
+            </label>
+            <input type="file" id="postImages" accept="image/*" multiple />
+            <div class="post-image-previews" id="postImagePreviews"></div>
+          </div>
+        </div>
+
+      </div><!-- /.editor-fields -->
+
+      <div class="editor-actions">
+        <input type="hidden" id="editingId" value="" />
+        <button class="btn-cancel" id="cancelEditor">Cancel</button>
+        <button class="btn-publish" id="publishPost">⊕ Publish Entry</button>
+      </div>
+    </div><!-- /.editor-modal -->
+  </div><!-- /.editor-overlay -->
+
+  <!-- ── MAIN LAYOUT ─────────────────────────────────────────── -->
+  <div class="journal-layout">
+
+    <!-- Posts feed -->
+    <main>
+      <div class="posts-list" id="postsList"></div>
+      <div class="empty-journal" id="emptyJournal">
+        <span class="empty-journal-icon">📖</span>
+        <h3>The Journal Awaits</h3>
+        <p>Write your first entry — document the journey</p>
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="sidebar-widget">
+        <h3 class="widget-title"><span>🔍</span> Search</h3>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search entries…" />
+      </div>
+
+      <div class="sidebar-widget">
+        <h3 class="widget-title"><span>⚙</span> Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-num" id="statPosts">0</div><div class="stat-lbl">Entries</div></div>
+          <div class="stat-item"><div class="stat-num" id="statImages">0</div><div class="stat-lbl">Images</div></div>
+          <div class="stat-item"><div class="stat-num" id="statWords">0</div><div class="stat-lbl">Words</div></div>
+          <div class="stat-item"><div class="stat-num" id="statSeries">0</div><div class="stat-lbl">Projects</div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <h3 class="widget-title"><span>🏷</span> Categories</h3>
+        <div class="tag-cloud" id="tagCloud"></div>
+      </div>
+
+      <div class="sidebar-widget">
+        <h3 class="widget-title"><span>📌</span> Recent Entries</h3>
+        <div id="recentPosts"></div>
+      </div>
+
+    </aside>
+  </div><!-- /.journal-layout -->
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">⚙ The Workshop</div>
+    <div class="footer-copy">Crafted with iron &amp; imagination</div>
+    <div class="footer-gears">⚙ ⚙ ⚙</div>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <!-- Your config -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-auth.js"></script>
+
+  <script src="js/global.js"></script>
+  <script src="js/blog.js"></script>
+</body>
+</html>

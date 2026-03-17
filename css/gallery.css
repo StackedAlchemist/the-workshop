@@ -1,0 +1,300 @@
+/* ============================================================
+   GALLERY.CSS — gallery.html specific styles
+   ============================================================ */
+
+/* ── Controls Bar ── */
+.controls-bar {
+  padding: 0 50px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.filter-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-tab {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border: 1px solid rgba(232,160,32,0.2);
+  background: transparent;
+  color: rgba(217,196,154,0.5);
+  cursor: none;
+  transition: all 0.2s;
+}
+.filter-tab:hover { border-color: rgba(232,160,32,0.5); color: var(--parchment); }
+.filter-tab.active { background: var(--amber); color: var(--dark); border-color: var(--amber); }
+
+/* ── Upload Zone ── */
+.upload-zone {
+  margin: 0 50px 50px;
+  border: 2px dashed rgba(232,160,32,0.3);
+  padding: 60px 40px;
+  text-align: center;
+  background: rgba(232,160,32,0.02);
+  transition: all 0.3s;
+  display: none;
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+.upload-zone.open { display: block; }
+.upload-zone.drag-over { border-color: var(--amber); background: rgba(232,160,32,0.06); }
+
+.upload-zone-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(232,160,32,0.4));
+}
+.upload-zone h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.upload-zone > p {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: rgba(217,196,154,0.45);
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+/* Upload form */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.upload-form input[type="text"],
+.upload-form select,
+.upload-form textarea {
+  width: 100%;
+  background: rgba(232,160,32,0.04);
+  border: 1px solid rgba(232,160,32,0.2);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.upload-form input[type="text"]:focus,
+.upload-form select:focus,
+.upload-form textarea:focus { border-color: var(--amber); }
+.upload-form select { cursor: none; }
+.upload-form select option { background: var(--dark-panel); }
+.upload-form textarea { resize: vertical; min-height: 80px; }
+
+.file-input-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(232,160,32,0.3);
+  padding: 12px 24px;
+  color: rgba(217,196,154,0.6);
+  cursor: none;
+  transition: all 0.2s;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.file-input-label:hover { border-color: var(--amber); color: var(--amber); }
+#fileInput { display: none; }
+
+.preview-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+.preview-thumb {
+  width: 70px; height: 70px;
+  object-fit: cover;
+  border: 1px solid rgba(232,160,32,0.3);
+}
+
+/* ── Masonry Gallery Grid ── */
+.gallery-section {
+  padding: 0 50px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.gallery-grid {
+  columns: 4;
+  column-gap: 12px;
+}
+@media (max-width: 1200px) { .gallery-grid { columns: 3; } }
+@media (max-width: 800px)  { .gallery-grid { columns: 2; } }
+@media (max-width: 480px)  { .gallery-grid { columns: 1; } }
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  border: 1px solid rgba(232,160,32,0.1);
+  transition: border-color 0.3s;
+  animation: fadeUp 0.5s ease forwards;
+  opacity: 0;
+}
+.gallery-item:hover { border-color: rgba(232,160,32,0.4); }
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s;
+}
+.gallery-item:hover img { transform: scale(1.04); }
+
+/* Overlay */
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(13,10,6,0.95) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.item-cat {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+.item-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.item-desc {
+  font-size: 0.72rem;
+  color: rgba(217,196,154,0.65);
+  line-height: 1.5;
+}
+.item-actions { display: flex; gap: 8px; margin-top: 10px; }
+.item-action {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(232,160,32,0.3);
+  color: rgba(217,196,154,0.6);
+  padding: 4px 10px;
+  background: transparent;
+  cursor: none;
+  transition: all 0.2s;
+}
+.item-action:hover { border-color: var(--amber); color: var(--amber); }
+.item-action.delete:hover { border-color: #e84040; color: #e84040; }
+
+.item-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: rgba(13,10,6,0.85);
+  border: 1px solid rgba(232,160,32,0.3);
+  color: var(--amber);
+  padding: 3px 8px;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 80px 40px;
+  display: none;
+}
+.empty-state.show { display: block; }
+.empty-state-icon { font-size: 3.5rem; opacity: 0.3; margin-bottom: 20px; display: block; }
+.empty-state h3 { font-family: var(--font-display); font-size: 1.6rem; color: rgba(217,196,154,0.4); margin-bottom: 12px; }
+.empty-state p  { font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(217,196,154,0.25); }
+
+/* ── Lightbox ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(13,10,6,0.97);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 900px; width: 100%; position: relative; }
+.lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border: 1px solid rgba(232,160,32,0.2); display: block; }
+.lightbox-info {
+  padding: 20px;
+  border: 1px solid rgba(232,160,32,0.15);
+  border-top: none;
+  background: rgba(232,160,32,0.03);
+}
+.lightbox-cat   { font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+.lightbox-title { font-family: var(--font-display); font-size: 1.4rem; color: var(--cream); margin-bottom: 8px; }
+.lightbox-desc  { font-size: 0.85rem; color: rgba(217,196,154,0.65); line-height: 1.7; }
+
+.lightbox-close {
+  position: absolute;
+  top: -50px; right: 0;
+  background: transparent;
+  border: 1px solid rgba(232,160,32,0.3);
+  color: var(--amber);
+  cursor: none;
+  font-size: 1.2rem;
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.lightbox-close:hover { background: var(--amber); color: var(--dark); }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(13,10,6,0.8);
+  border: 1px solid rgba(232,160,32,0.3);
+  color: var(--amber);
+  cursor: none;
+  font-size: 1.4rem;
+  width: 44px; height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.lightbox-nav:hover { background: var(--amber); color: var(--dark); }
+.lightbox-prev { left: -54px; }
+.lightbox-next { right: -54px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .controls-bar, .upload-zone, .gallery-section { padding-left: 24px; padding-right: 24px; }
+  .upload-zone { margin-left: 24px; margin-right: 24px; }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+  .lightbox { padding: 20px; }
+  .lightbox-close { top: -44px; }
+}
