@@ -7,8 +7,15 @@ const firebaseConfig = {
   appId: "1:886247718431:web:ad52cd2281e1fdf2865f2a"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 const storage = firebase.storage();
+
+window.firebaseConfig = firebaseConfig;
+window.auth = auth;
+window.db = db;
+window.storage = storage;

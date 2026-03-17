@@ -5,6 +5,16 @@
   let adminReady = false;
   let adminSignedIn = false;
 
+  function getAuthService() {
+    if (window.auth) {
+      return window.auth;
+    }
+    if (window.firebase && typeof window.firebase.auth === 'function') {
+      return window.firebase.auth();
+    }
+    return null;
+  }
+
   function isAuthorizedEmail(email) {
     return String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
   }
@@ -75,7 +85,8 @@
   }
 
   async function signIn() {
-    if (!window.auth) {
+    const authService = getAuthService();
+    if (!authService) {
       alert('Firebase Auth is not available on this page.');
       return;
     }
@@ -92,7 +103,7 @@
     }
 
     try {
-      await auth.signInWithEmailAndPassword(ADMIN_EMAIL, trimmedPassword);
+      await authService.signInWithEmailAndPassword(ADMIN_EMAIL, trimmedPassword);
     } catch (error) {
       if (!error) {
         return;
@@ -118,12 +129,13 @@
   }
 
   async function signOut() {
-    if (!window.auth) {
+    const authService = getAuthService();
+    if (!authService) {
       return;
     }
 
     try {
-      await auth.signOut();
+      await authService.signOut();
     } catch (error) {
       alert('Unable to sign out right now. Please try again.');
     }
@@ -161,16 +173,17 @@
 
   document.addEventListener('DOMContentLoaded', attachPanels);
 
-  if (!window.auth) {
+  const authService = getAuthService();
+  if (!authService) {
     adminReady = true;
     notify();
     return;
   }
 
-  auth.onAuthStateChanged(async user => {
+  authService.onAuthStateChanged(async user => {
     if (user && !isAuthorizedEmail(user.email)) {
       alert(`Signed-in account ${user.email} is not authorized for admin access.`);
-      await auth.signOut();
+      await authService.signOut();
       return;
     }
 
