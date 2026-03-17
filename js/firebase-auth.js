@@ -40,7 +40,7 @@
       }
       if (signInButton) {
         signInButton.hidden = adminSignedIn;
-        signInButton.disabled = !adminReady;
+        signInButton.disabled = false;
       }
       if (signOutButton) {
         signOutButton.hidden = !adminSignedIn;
@@ -75,20 +75,45 @@
   }
 
   async function signIn() {
-    if (!window.firebase || !window.auth) {
+    if (!window.auth) {
       alert('Firebase Auth is not available on this page.');
       return;
     }
 
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
+    const password = window.prompt(`Enter password for ${ADMIN_EMAIL}:`, '');
+    if (password === null) {
+      return;
+    }
+
+    const trimmedPassword = String(password).trim();
+    if (!trimmedPassword) {
+      alert('Password is required to sign in.');
+      return;
+    }
 
     try {
-      await auth.signInWithPopup(provider);
+      await auth.signInWithEmailAndPassword(ADMIN_EMAIL, trimmedPassword);
     } catch (error) {
-      if (error && error.code !== 'auth/popup-closed-by-user') {
-        alert('Unable to sign in right now. Please try again.');
+      if (!error) {
+        return;
       }
+
+      if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        alert('Incorrect password. Please try again.');
+        return;
+      }
+
+      if (error.code === 'auth/user-not-found') {
+        alert(`No auth account found for ${ADMIN_EMAIL}. Create this user in Firebase Authentication first.`);
+        return;
+      }
+
+      if (error.code === 'auth/operation-not-allowed') {
+        alert('Email/password sign-in is disabled in Firebase Auth. Enable Email/Password provider in the Firebase console.');
+        return;
+      }
+
+      alert(`Unable to sign in: ${error.message || 'Please try again.'}`);
     }
   }
 

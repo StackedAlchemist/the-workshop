@@ -351,6 +351,24 @@ nav {
   z-index: 1;
 }
 
+.nav-admin-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.nav-admin-btn {
+  padding: 8px 14px;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+}
+
+.nav-admin-signout {
+  border-color: rgba(0, 229, 200, 0.5);
+  color: var(--teal-glow);
+}
+
 .auth-panel {
   max-width: 1400px;
   margin: 0 auto 36px;
@@ -515,6 +533,15 @@ footer {
   }
   .nav-hamburger {
     display: flex;
+  }
+  .nav-admin-auth {
+    margin-left: 0;
+    margin-right: 12px;
+  }
+  .nav-admin-btn {
+    padding: 7px 10px;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
   }
   .page-header {
     padding: 120px 24px 50px;

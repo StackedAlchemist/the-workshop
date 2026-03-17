@@ -23,6 +23,14 @@
       <li><a href="blog.html" class="active">Journal</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
+    <div class="nav-admin-auth" data-admin-auth>
+      <button class="btn-outline nav-admin-btn" type="button" data-auth-sign-in>
+        <span>Admin Sign In</span>
+      </button>
+      <button class="btn-outline nav-admin-btn nav-admin-signout" type="button" data-auth-sign-out hidden>
+        <span>Sign Out</span>
+      </button>
+    </div>
     <button class="nav-hamburger" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -38,21 +46,6 @@
   <!-- ── NEW POST BUTTON ─────────────────────────────────────── -->
   <div class="new-post-bar">
     <button class="btn-outline" id="newPostBtn"><span>✍</span><span>New Entry</span></button>
-  </div>
-
-  <div class="auth-panel auth-panel-wide" data-admin-auth>
-    <div>
-      <p class="auth-kicker">Admin Access</p>
-      <p class="auth-status" data-auth-status>Checking admin access...</p>
-    </div>
-    <div class="auth-actions">
-      <button class="btn-outline" type="button" data-auth-sign-in>
-        <span>Admin Sign In</span>
-      </button>
-      <button class="btn-outline auth-signout" type="button" data-auth-sign-out hidden>
-        <span>Sign Out</span>
-      </button>
-    </div>
   </div>
 
   <!-- ── EDITOR MODAL ────────────────────────────────────────── -->
